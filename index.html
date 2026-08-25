@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Taskly task management dashboard" />
+
+    <title>Taskly — Task Management</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- ==================================================
+         SIDEBAR
+    ================================================== -->
+
+      <aside class="sidebar">
+        <!-- BRAND -->
+
+        <div class="brand">
+          <div class="brand-mark">T</div>
+
+          <span class="brand-name"> Taskly </span>
+        </div>
+
+        <!-- WORKSPACE -->
+
+        <div class="sidebar-section">
+          <p class="section-label">WORKSPACE</p>
+
+          <!-- Dashboard -->
+
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <img src="assets/icons/dashboard.svg" class="nav-icon" alt="" />
+
+            <span> Dashboard </span>
+          </button>
+
+          <!-- My Tasks -->
+
+          <button class="nav-item" data-view="tasks" type="button">
+            <img src="assets/icons/tasks.svg" class="nav-icon" alt="" />
+
+            <span> My Tasks </span>
+
+            <span class="count" id="taskCount"> 5 </span>
+          </button>
+
+          <!-- Completed -->
+
+          <button class="nav-item" data-view="completed" type="button">
+            <img src="assets/icons/completed.svg" class="nav-icon" alt="" />
+
+            <span> Completed </span>
+          </button>
+        </div>
+
+        <!-- PROJECTS -->
+
+        <div class="sidebar-section projects">
+          <p class="section-label">PROJECTS</p>
+
+          <!-- Website redesign -->
+
+          <button
+            class="nav-item project-item"
+            data-category="Website redesign"
+            type="button"
+          >
+            <img src="assets/icons/redesign.svg" class="nav-icon" alt="" />
+
+            <span> Website redesign </span>
+          </button>
+
+          <!-- Website development -->
+
+          <button
+            class="nav-item project-item"
+            data-category="Website development"
+            type="button"
+          >
+            <img src="assets/icons/development.svg" class="nav-icon" alt="" />
+
+            <span> Website development </span>
+          </button>
+
+          <!-- Mobile app -->
+
+          <button
+            class="nav-item project-item"
+            data-category="Mobile app"
+            type="button"
+          >
+            <img src="assets/icons/mobile.svg" class="nav-icon" alt="" />
+
+            <span> Mobile app </span>
+          </button>
+        </div>
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+          <!-- Settings -->
+
+          <button class="nav-item" type="button">
+            <img src="assets/icons/settings.svg" class="nav-icon" alt="" />
+
+            <span> Settings </span>
+          </button>
+
+          <!-- Help -->
+
+          <button class="nav-item" type="button">
+            <img src="assets/icons/help.svg" class="nav-icon" alt="" />
+
+            <span> Help & shortcuts </span>
+          </button>
+
+          <div class="sidebar-line"></div>
+
+          <!-- PROFILE -->
+
+          <div class="profile">
+            <img src="assets/profile.jpg" alt="Vignesh" class="profile-image" />
+
+            <div class="profile-info">
+              <strong> Vignesh </strong>
+
+              <small> Personal workspace </small>
+            </div>
+
+            <button
+              class="profile-more"
+              type="button"
+              aria-label="Profile options"
+            >
+              •••
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ==================================================
+         MAIN
+    ================================================== -->
+
+      <main class="main">
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+          <!-- Search -->
+
+          <div class="search-box">
+            <img src="assets/icons/search.svg" alt="" class="search-icon" />
+
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search tasks..."
+              autocomplete="off"
+            />
+
+            <span class="search-shortcut"> / </span>
+          </div>
+
+          <!-- Right side -->
+
+          <div class="top-actions">
+            <button
+              class="notification-button"
+              id="notificationBtn"
+              type="button"
+              aria-label="Notifications"
+            >
+              <img src="assets/icons/notification.svg" alt="Notifications" />
+
+              <span class="notification-dot"></span>
+            </button>
+
+            <div class="top-profile">
+              <img src="assets/profile.jpg" alt="Vignesh" />
+            </div>
+          </div>
+        </header>
+
+        <!-- ==================================================
+           CONTENT
+      ================================================== -->
+
+        <section class="content">
+          <!-- WELCOME -->
+
+          <div class="welcome-row">
+            <div class="welcome-copy">
+              <div class="date" id="currentDate">TUESDAY, MARCH 25</div>
+
+              <h1>Good morning, Vignesh.</h1>
+
+              <p>Here's what's happening with your work today.</p>
+            </div>
+
+            <button class="add-task-btn" id="openAddTask" type="button">
+              <span class="plus"> + </span>
+
+              Add task
+            </button>
+          </div>
+
+          <!-- ==================================================
+             STATISTICS
+        ================================================== -->
+
+          <div class="stats-grid">
+            <!-- All tasks -->
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span> All tasks </span>
+              </div>
+
+              <strong id="allTasks"> 6 </strong>
+
+              <small> Your current workload </small>
+            </article>
+
+            <!-- In progress -->
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span> In progress </span>
+              </div>
+
+              <strong id="progressTasks"> 5 </strong>
+
+              <small> Tasks you're working on </small>
+            </article>
+
+            <!-- Completed -->
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span> Completed </span>
+              </div>
+
+              <strong>
+                <span id="completedTasks"> 1 </span>
+
+                <em id="totalCompleted"> /6 </em>
+              </strong>
+
+              <small id="completionRate"> 17% completion rate </small>
+            </article>
+
+            <!-- Due today -->
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span> Due today </span>
+              </div>
+
+              <strong id="dueToday"> 2 </strong>
+
+              <small> Need your attention </small>
+            </article>
+          </div>
+
+          <!-- ==================================================
+             TASK HEADER
+        ================================================== -->
+
+          <div class="tasks-header">
+            <div>
+              <h2>Today's work</h2>
+
+              <p>Your priorities for the day</p>
+            </div>
+          </div>
+
+          <!-- ==================================================
+             TOOLBAR
+        ================================================== -->
+
+          <div class="toolbar">
+            <!-- Status -->
+
+            <div class="filters">
+              <button class="filter active" data-filter="all" type="button">
+                All
+              </button>
+
+              <button class="filter" data-filter="active" type="button">
+                Active
+              </button>
+
+              <button class="filter" data-filter="done" type="button">
+                Done
+              </button>
+            </div>
+
+            <!-- Priority -->
+
+            <div class="priority-filter">
+              <label for="priorityFilter"> Priority </label>
+
+              <select id="priorityFilter">
+                <option value="all">All priorities</option>
+
+                <option value="High">High priority</option>
+
+                <option value="Medium">Medium priority</option>
+
+                <option value="Low">Low priority</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ==================================================
+             TASK LIST
+        ================================================== -->
+
+          <div class="task-grid" id="taskList">
+            <!-- JavaScript renders tasks -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================================================
+       ADD / EDIT MODAL
+  ================================================== -->
+
+    <div class="modal-overlay" id="taskModal" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Add task</h2>
+
+            <p>Add something you want to get done.</p>
+          </div>
+
+          <button
+            class="close-modal"
+            id="closeModal"
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="taskForm">
+          <input type="hidden" id="taskId" />
+
+          <!-- Task name -->
+
+          <label>
+            Task name
+
+            <input
+              type="text"
+              id="taskName"
+              placeholder="e.g. Design landing page"
+              required
+            />
+          </label>
+
+          <!-- Priority + Category -->
+
+          <div class="form-row">
+            <label>
+              Priority
+
+              <select id="taskPriority">
+                <option value="High">High</option>
+
+                <option value="Medium" selected>Medium</option>
+
+                <option value="Low">Low</option>
+              </select>
+            </label>
+
+            <label>
+              Category
+
+              <select id="taskCategory">
+                <option value="Website redesign">Website redesign</option>
+
+                <option value="Website development">Website development</option>
+
+                <option value="Mobile app">Mobile app</option>
+
+                <option value="Personal">Personal</option>
+
+                <option value="Meetings">Meetings</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Date -->
+
+          <label>
+            Due date
+
+            <input type="date" id="taskDate" required />
+          </label>
+
+          <!-- Buttons -->
+
+          <div class="modal-actions">
+            <button class="cancel-btn" id="cancelModal" type="button">
+              Cancel
+            </button>
+
+            <button class="save-btn" type="submit">Save task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================================================
+       DELETE MODAL
+  ================================================== -->
+
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal small-modal">
+        <div class="delete-icon">!</div>
+
+        <h2>Delete this task?</h2>
+
+        <p>This task will be permanently removed from your workspace.</p>
+
+        <div class="modal-actions">
+          <button class="cancel-btn" id="cancelDelete" type="button">
+            Keep task
+          </button>
+
+          <button class="delete-btn" id="confirmDelete" type="button">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
